@@ -1,0 +1,24 @@
+# OneAPI Channel 自动发现池配置
+# 使用方法:
+#   1. 设置环境变量: ONEAPI_BASE_URL, ONEAPI_ADMIN_TOKEN
+#   2. one apply -f examples/pool-config-oneapi.yaml
+#   3. Discovery Controller 每 5 分钟自动扫描 OneAPI 通道
+#   4. one get aic --all-namespaces 查看已纳管的通道
+apiVersion: v1
+kind: Config
+metadata:
+  name: oneapi-channels-pool
+  namespace: ai
+  labels:
+    respool.type: pool-config
+spec:
+  discovery:
+    enabled: true
+    provider: oneapi
+    interval: 5m
+    match:
+      name_patterns: ["*"]           # 匹配所有 channel; 可改为 ["prod-*", "gpt-*"]
+    defaults:
+      kind: AIChannel                 # 发现的 channel 注册为 AIChannel 类型
+      labels:
+        managed-by: discovery

@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: BareMetalServer
+metadata:
+  name: nvidia-arm64-node
+  labels:
+    architecture: arm64
+    os: linux-ubuntu
+    role: compute
+    env: demo
+spec:
+  hostname: 180.152.69.206
+  sshPort: 22
+  user: nvidia
+  auth:
+    secretRef: nvidia-node-secret

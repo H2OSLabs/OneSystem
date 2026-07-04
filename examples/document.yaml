@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: Document
+metadata:
+  name: arch-design-v3
+  namespace: team-eng
+  labels:
+    category: architecture
+    format: pdf
+    confidential: "true"
+spec:
+  title: "OneSystem 微内核架构设计"
+  description: "Phase 3 架构设计文档，含 ResPool 全资源纳管方案"
+  format: pdf
+  size_bytes: 2048576
+  author: alice
+  version: "3.0"
+  tags:
+    - architecture
+    - microkernel
+    - design
+  storage_ref:
+    backend: s3
+    bucket: docs-prod
+    key: "arch/design-v3.pdf"
+    url: "s3://docs-prod/arch/design-v3.pdf"

@@ -1,0 +1,28 @@
+apiVersion: v1
+kind: Artifact
+metadata:
+  name: onesystem-v2.1.0-linux-amd64
+  namespace: releases
+  labels:
+    type: binary
+    arch: amd64
+    os: linux
+spec:
+  title: "OneSystem CLI v2.1.0"
+  artifact_type: binary
+  version: "2.1.0"
+  format: tar.gz
+  size_bytes: 52428800
+  build_ref:
+    commit: "abc123def"
+    branch: "release/v2.1.0"
+    pipeline: "https://ci.example.com/builds/1234"
+  tags:
+    - release
+    - cli
+    - stable
+  storage_ref:
+    backend: s3
+    bucket: releases
+    key: "onesystem/v2.1.0/onesystem-linux-amd64.tar.gz"
+    checksum: "sha256:def456..."

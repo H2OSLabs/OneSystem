@@ -1,0 +1,23 @@
+# Teleport Role: onesystem-bot
+# OneSystem Bot 的 Role，用于 Certificate Bridge 签发证书
+# 部署方法: sudo tctl create -f teleport-role-bot.yaml
+kind: role
+version: v7
+metadata:
+  name: onesystem-bot
+spec:
+  allow:
+    # Bot 可以代表任何用户签发证书
+    logins: ["{{internal.logins}}", "root", "ubuntu"]
+    node_labels:
+      "*": "*"
+    # 允许 Bot 列出节点
+    rules:
+      - resources: ["node"]
+        verbs: ["list", "read"]
+      - resources: ["user"]
+        verbs: ["list", "read"]
+      - resources: ["role"]
+        verbs: ["list", "read"]
+  options:
+    max_session_ttl: 24h

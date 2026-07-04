@@ -1,0 +1,40 @@
+apiVersion: v1
+kind: Config
+metadata:
+  name: pool-config
+  namespace: pool-gpu
+  labels:
+    respool.type: pool-config
+spec:
+  display_name: "GPU 计算资源池"
+  description: "Incus 管理的 GPU 服务器自动发现池"
+
+  discovery:
+    enabled: true
+    provider: incus
+    interval: 5m
+    discover_nodes: true          # 同时发现集群物理节点 (HostNode)
+    match:
+      name_patterns:
+        - "*"                     # 纳管所有 Incus 实例
+      # name_patterns:
+      #   - "gpu-*"              # 或按名称前缀过滤
+    defaults:
+      kind: IncusInstance
+      labels:
+        pool: gpu
+        env: prod
+      spec:
+        pricing:
+          model: per_unit
+          unit_price: 8
+          currency: USDT
+          unit: GPU-hour
+          negotiable: false
+        capacity:
+          total: 1
+          available: 1
+          unit: instance
+        availability:
+          schedule: "24/7"
+          lead_time: "0"

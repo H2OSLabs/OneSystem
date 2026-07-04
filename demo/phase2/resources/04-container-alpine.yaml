@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Container
+metadata:
+  name: demo-alpine
+  labels:
+    node: nvidia-arm64-node
+    env: demo
+    app: alpine
+    role: dev
+spec:
+  image: registry.h2os.cloud/alpine:latest-arm64
+  command:
+    - tail
+    - "-f"
+    - /dev/null

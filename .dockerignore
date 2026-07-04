@@ -1,0 +1,61 @@
+# Git
+.git
+.gitignore
+
+# IDE
+.vscode
+.idea
+.claude
+
+# Documentation
+docs/
+reports/
+*.md
+!go.mod
+!go.sum
+
+# Examples & demos
+examples/
+demo/
+demo-*.json
+
+# Deploy configs (not needed in build)
+deploy/
+scripts/
+
+# Test artifacts
+test_*.txt
+test_*.pub
+test_id_rsa*
+*_output*.txt
+*.html
+
+# Temp files
+NUL
+*.zip
+*.pdf
+*.crt
+*.key
+*.pem
+client.crt
+client.key
+gen_cert.go
+gen_demo_json.go
+debug_ssh.go
+cluster_*.json
+join_token_*.txt
+
+# Tools (standalone)
+tools/
+
+# Node modules (web/admin source is needed, but not node_modules)
+**/node_modules
+
+# Agents & skills
+.agents/
+.one/
+.github/
+
+# OS
+.DS_Store
+Thumbs.db

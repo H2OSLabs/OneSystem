@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: BareMetalServer
+metadata:
+  name: prod-node-01
+  labels:
+    env: prod
+    role: compute
+    os: linux-debian
+spec:
+  hostname: 10.0.0.50
+  sshPort: 22
+  user: admin
+  auth:
+    secretRef: prod-node-secret

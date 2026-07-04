@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: K8sCluster
+metadata:
+  name: "prod-cluster-us"
+spec:
+  api_server: "https://api.k8s.prod.com:6443"
+  version: "1.28"
+  kubeconfig_secret_ref:
+    name: "k8s-admin-kubeconfig"

@@ -1,0 +1,27 @@
+apiVersion: v1
+kind: Allocation
+metadata:
+  name: alloc-001
+  namespace: team-ai
+  labels:
+    respool.resource-kind: BareMetalServer
+    respool.resource-name: gpu-farm-01
+    respool.provider: infra-team
+    respool.consumer: alice
+spec:
+  resource_ref:
+    kind: BareMetalServer
+    name: gpu-farm-01
+    namespace: team-ops
+  amount:
+    value: 4
+    unit: A100-hour
+  lease:
+    start: "2026-03-09T00:00:00Z"
+    end: "2026-03-09T02:00:00Z"
+  pricing:
+    model: per_unit
+    unit_price: 8
+    currency: USDT
+    unit: A100-hour
+  purpose: "LLM inference training"

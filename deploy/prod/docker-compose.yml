@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  one-system:
+    image: registry.synnovator.com/one-system:latest
+    container_name: one-system
+    # host 网络模式: 容器直接使用宿主机网络栈
+    # one-system 可通过 127.0.0.1:5432 访问宿主机 PostgreSQL
+    # 无需端口映射，SERVER_PORT 直接监听在宿主机端口上
+    network_mode: host
+    env_file: .env
+    volumes:
+      # 使用宿主机已部署的tbot生成的identity
+      - /var/lib/onesystem/teleport/identity:/var/lib/onesystem/teleport:ro
+    restart: unless-stopped
+  # tbot:
+  #   image: public.ecr.aws/gravitational/tbot-distroless:16.4.10
+  #   container_name: onesystem-tbot
+  #   entrypoint: [ "tbot" ]
+  #   command:
+  #     - "start"
+  #     - "-c"
+  #     - "/etc/tbot.yaml"
+  #     - "--insecure"
+  #   volumes:
+  #     - /app/one-system/config/tbot.yaml:/etc/tbot.yaml:ro
+  #     - /app/one-system/teleport/identity:/var/lib/onesystem/teleport
+  #     - /app/one-system/teleport/bot:/var/lib/teleport/bot
+  #   restart: unless-stopped

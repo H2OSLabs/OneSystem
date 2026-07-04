@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: BareMetalServer
+metadata:
+  name: demo-node-01
+  labels:
+    env: demo
+    role: compute
+    os: linux-ubuntu
+spec:
+  hostname: 192.168.1.100
+  sshPort: 22
+  user: ubuntu
+  auth:
+    secretRef: demo-node-secret

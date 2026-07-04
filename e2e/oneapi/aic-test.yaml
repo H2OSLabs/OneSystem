@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: AIChannel
+metadata:
+  name: e2e-test-gpt4o
+  namespace: default
+  labels:
+    env: e2e
+spec:
+  provider: oneapi
+  name: e2e-test-gpt4o
+  type: 1
+  key: sk-e2e-placeholder-key
+  baseURL: https://api.openai.com
+  models:
+    - gpt-4o-mini
+    - gpt-4o
+  groups:
+    - default
+  priority: 5
+  weight: 10

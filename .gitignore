@@ -1,0 +1,84 @@
+# Binaries
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+bin/
+dist/
+
+# Test binary
+*.test
+
+# Output of the go coverage tool
+*.out
+coverage.html
+
+# Dependency directories
+vendor/
+
+# Go workspace file
+go.work
+
+# Environment variables
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Config
+~/.one/
+.claude/settings.local.json
+
+# Sensitive files (certificates, keys, tokens)
+client.crt
+client.key
+test_id_rsa
+test_id_rsa.pub
+cluster_bootstrap.json
+cluster_join_02.json
+join_token_02.txt
+*token*.csv
+*tokens*.csv
+*with-keys*.csv
+*key*.csv
+*password*.csv
+docs/*S1W*.csv
+docs/*S2W*.csv
+docs/*s1w*.csv
+docs/*s2w*.csv
+docs/*s2-*.csv
+docs/*synnovator*
+docs/*synnovaotr*
+docs/*赛事*.zip
+*.pem
+*.p8
+*.p12
+*.key
+*.crt
+*.agekey
+*.zip
+
+# Frontend
+web/admin/node_modules/
+web/admin/dist/
+web/console/node_modules/
+web/console/dist/
+
+# Embed build output (CI generates these)
+cmd/api-server/admin_dist/
+cmd/api-server/console_dist/

@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: ECS
+metadata:
+  name: demo-ecs-web
+  labels:
+    env: demo
+    role: web
+    provider: aliyun
+spec:
+  provider: aliyun
+  region: cn-shanghai
+  instance_id: i-demo12345678
+  public_ip: 47.100.1.1
+  private_ip: 172.16.0.10
+  access:
+    ssh_port: 22
+    ssh_user: root
+    auth_secret_ref:
+      name: demo-ecs-secret

@@ -1,0 +1,16 @@
+# tbot configuration for containerized deployment
+# This file is mounted into the tbot container
+# Before first use, update the token from: sudo tctl bots add onesystem --roles=access,editor,auto-user-ssh
+version: v2
+proxy_server: teleport.h2os.cloud:13443
+onboarding:
+  join_method: token
+  token: <REPLACE_WITH_BOT_TOKEN>
+storage:
+  type: directory
+  path: /var/lib/teleport/bot
+outputs:
+  - type: identity
+    destination:
+      type: directory
+      path: /var/lib/onesystem/teleport

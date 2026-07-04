@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: "payment-api"
+  labels:
+    app: "payment"
+    tier: "backend"
+spec:
+  type: "Kubernetes"
+  replicas: 3
+  image: "registry.corp/payment:v1.2.0"
+  k8s_spec:
+    cluster_ref:
+      name: "prod-cluster-us"
+    namespace: "finance"
+    workload_type: "Deployment"
+    service_type: "ClusterIP"
+  env:
+    - name: "DB_HOST"
+      value: "db-proxy"
+    - name: "API_KEY"
+      valueFrom:
+        secretKeyRef:
+          name: "payment-secrets"
+          key: "stripe-key"

@@ -1,0 +1,23 @@
+# Teleport Role: auto-user-ssh
+# 自动创建 OS 用户，实现多用户隔离
+# 部署方法: sudo tctl create -f teleport-role-auto-user.yaml
+kind: role
+version: v7
+metadata:
+  name: auto-user-ssh
+spec:
+  allow:
+    # {{internal.logins}} 会被替换为用户的 Teleport username
+    logins: ["{{internal.logins}}"]
+    node_labels:
+      "*": "*"
+  options:
+    # keep: 会话结束后保留用户; insecure-drop: 会话结束后删除用户
+    create_host_user_mode: keep
+    create_host_user_default_shell: /bin/bash
+    # SSH 会话超时 (可选)
+    max_session_ttl: 24h
+    # 审计: 开启增强会话录屏
+    enhanced_recording:
+      - command
+      - network

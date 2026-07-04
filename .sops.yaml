@@ -1,0 +1,43 @@
+# SOPS Configuration for OneSystem
+# This file defines encryption rules for different file patterns
+
+# Creation rules define which keys to use for encrypting new files
+creation_rules:
+  # Rule for Secret resources in YAML files
+  - path_regex: \.ya?ml$
+    # Encrypt only Secret kind resources
+    encrypted_regex: ^(data|stringData)$
+    # Use Age for encryption (can also use KMS, GCP KMS, Azure Key Vault)
+    age: ${SOPS_AGE_RECIPIENTS}
+    # Alternatively, specify key directly:
+    # age: age1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+
+  # Rule for JSON Secret files
+  - path_regex: \.json$
+    encrypted_regex: ^(data|stringData)$
+    age: age1p6n7hfqk4rt5zn6ak359ucth8qn8cex9en2dqdd7g7249x6rggqqfwta9r
+
+# Example of using multiple encryption backends:
+# creation_rules:
+#   - path_regex: secrets/production/.*\.yaml$
+#     # Production uses cloud KMS
+#     kms:
+#       - arn: arn:aws:kms:us-east-1:123456789012:key/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+#     gcp_kms:
+#       - resource_id: projects/my-project/locations/global/keyRings/sops/cryptoKeys/sops-key
+#
+#   - path_regex: secrets/staging/.*\.yaml$
+#     # Staging uses Age
+#     age: age1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+#
+#   - path_regex: secrets/dev/.*\.yaml$
+#     # Dev uses Age (different key)
+#     age: age1yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+
+# Encrypted regex patterns
+# These patterns define which fields in the YAML/JSON should be encrypted
+# For Kubernetes-style Secret resources, we typically encrypt:
+# - data: base64-encoded encrypted values
+# - stringData: plain-text values that will be encrypted
+
+# For more information, see: https://github.com/getsops/sops

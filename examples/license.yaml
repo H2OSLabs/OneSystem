@@ -1,0 +1,30 @@
+apiVersion: v1
+kind: License
+metadata:
+  name: jetbrains-team-2026
+  namespace: team-eng
+  labels:
+    vendor: jetbrains
+    product: intellij-ultimate
+spec:
+  vendor: "JetBrains"
+  product: "IntelliJ IDEA Ultimate"
+  license_type: team
+  license_key_ref:
+    secret: jetbrains-license-key
+  valid_from: "2026-01-01T00:00:00Z"
+  valid_until: "2026-12-31T23:59:59Z"
+  max_seats: 10
+  tags:
+    - ide
+    - development
+  # ResPool 集成：License 席位可被分配
+  pricing:
+    model: fixed
+    unit_price: 649
+    currency: USD
+    unit: seat-year
+  capacity:
+    total: 10
+    available: 10
+    unit: seat

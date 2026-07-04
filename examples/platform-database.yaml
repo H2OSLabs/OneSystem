@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Database
+metadata:
+  name: "primary-postgres"
+  labels:
+    env: "prod"
+spec:
+  engine: "postgres"
+  version: "15"
+  host: "db-01.intranet"
+  port: 5432
+  database_name: "onesystem"
+  admin_secret_ref:
+    name: "db-admin-creds"

@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  api-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: onesystem-api
+    network_mode: host
+    environment:
+      - SERVER_PORT=${SERVER_PORT:-8080}
+      - SERVER_HOST=${SERVER_HOST:-0.0.0.0}
+      # Database: 使用宿主机 PostgreSQL
+      - DB_HOST=${DB_HOST:-127.0.0.1}
+      - DB_PORT=${DB_PORT:-5432}
+      - DB_USER=${DB_USER:-onesystem}
+      - DB_PASSWORD=${DB_PASSWORD:-onesystem}
+      - DB_NAME=${DB_NAME:-onesystem}
+      - DB_SSLMODE=${DB_SSLMODE:-disable}
+      # OneAuth
+      - ONEAUTH_BASE_URL=${ONEAUTH_BASE_URL:-http://localhost:4433}
+      - ONEAUTH_CLIENT_ID=${ONEAUTH_CLIENT_ID:-onesystem-client}
+      - ONEAUTH_CLIENT_SECRET=${ONEAUTH_CLIENT_SECRET:-changeme}
+      # Teleport Certificate Bridge
+      - TELEPORT_AUTH_SERVER=${TELEPORT_AUTH_SERVER:-}
+      - TELEPORT_BOT_IDENTITY_FILE=${TELEPORT_BOT_IDENTITY_FILE:-/var/lib/onesystem/teleport/identity}
+    volumes:
+      # Mount tbot identity directory (read-only)
+      - /app/one-system/teleport/identity:/var/lib/onesystem/teleport:ro
+    restart: unless-stopped
+
+  # Teleport Machine ID Bot (tbot)
+  # Generates and rotates identity files for the API server
+  tbot:
+    image: public.ecr.aws/gravitational/tbot-distroless:16.4.10
+    container_name: onesystem-tbot
+    entrypoint: [ "tbot" ]
+    command:
+      - "start"
+      - "-c"
+      - "/etc/tbot.yaml"
+      - "--insecure"
+    volumes:
+      - /app/one-system/config/tbot.yaml:/etc/tbot.yaml:ro
+      - /app/one-system/teleport/identity:/var/lib/onesystem/teleport
+      - /app/one-system/teleport/bot:/var/lib/teleport/bot
+    restart: unless-stopped

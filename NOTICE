@@ -1,0 +1,9 @@
+OneSystem
+Copyright (c) 2024-2026 H2OS Labs contributors
+
+This product is licensed under the Apache License, Version 2.0.
+
+This product includes third-party software dependencies. Their respective
+copyright notices and license terms are provided by their upstream projects,
+package metadata, and distribution artifacts. Dependency declarations for this
+source distribution are maintained in go.mod and go.sum.

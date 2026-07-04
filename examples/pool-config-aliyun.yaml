@@ -1,0 +1,31 @@
+# Aliyun ECS 自动发现池配置
+# 使用方法:
+#   1. 设置环境变量: ALIYUN_ACCESS_KEY_ID, ALIYUN_ACCESS_KEY_SECRET, ALIYUN_REGION
+#   2. one apply -f examples/pool-config-aliyun.yaml
+#   3. Discovery Controller 每 5 分钟自动扫描阿里云 ECS 实例
+#   4. one get ecs --all-namespaces 查看已纳管的实例
+apiVersion: v1
+kind: Config
+metadata:
+  name: aliyun-ecs-pool
+  namespace: team-ops
+  labels:
+    respool.type: pool-config
+spec:
+  discovery:
+    enabled: true
+    provider: aliyun
+    interval: 5m
+    match:
+      name_patterns: ["*"]          # 匹配所有实例; 可改为 ["prod-*", "gpu-*"]
+    defaults:
+      kind: ECS                     # 发现的实例注册为 ECS 类型
+      labels:
+        env: prod
+        managed-by: discovery
+      spec:
+        pricing:
+          model: per_unit
+          unit_price: 0.5
+          currency: CNY
+          unit: hour

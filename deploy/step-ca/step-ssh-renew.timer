@@ -1,0 +1,10 @@
+[Unit]
+Description=Renew SSH Host Certificate Timer
+
+[Timer]
+OnCalendar=weekly
+RandomizedDelaySec=3600
+Persistent=true
+
+[Install]
+WantedBy=timers.target

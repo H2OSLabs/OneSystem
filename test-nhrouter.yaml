@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: BareMetalServer
+metadata:
+  name: nhrouter
+  labels:
+    sshca: "true"
+spec:
+  hostname: 14.103.140.194
+  sshPort: 22
+  user: huangjiajia

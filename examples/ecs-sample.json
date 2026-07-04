@@ -1,0 +1,41 @@
+{
+  "apiVersion": "v1",
+  "kind": "ECS",
+  "metadata": {
+    "name": "web-server-01",
+    "owner": "admin",
+    "labels": {
+      "env": "production",
+      "team": "platform",
+      "role": "web"
+    }
+  },
+  "spec": {
+    "provider": "aws",
+    "region": "us-west-2",
+    "instance_id": "i-0123456789abcdef0",
+    "instance_type": "t3.medium",
+    "public_ip": "54.123.45.67",
+    "private_ip": "10.0.1.100",
+    "vpc_id": "vpc-0123456",
+    "subnet_id": "subnet-abc123",
+    "security_groups": ["sg-web", "sg-ssh"],
+    "access": {
+      "ssh_port": 22,
+      "ssh_user": "ubuntu",
+      "auth_secret_ref": {
+        "name": "aws-ssh-key"
+      }
+    },
+    "tags": {
+      "Name": "WebServer01",
+      "Environment": "Production",
+      "ManagedBy": "OneSystem"
+    }
+  },
+  "status": {
+    "state": "running",
+    "health": "healthy",
+    "last_check": "2026-01-06T00:00:00Z"
+  }
+}

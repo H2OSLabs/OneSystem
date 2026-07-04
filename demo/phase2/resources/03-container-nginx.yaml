@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Container
+metadata:
+  name: demo-nginx
+  labels:
+    node: nvidia-arm64-node
+    env: demo
+    app: nginx
+    role: web
+spec:
+  image: registry.h2os.cloud/nginx:latest-arm64
+  command:
+    - nginx
+    - "-g"
+    - "daemon off;"

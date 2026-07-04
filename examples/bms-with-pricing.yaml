@@ -1,0 +1,29 @@
+apiVersion: v1
+kind: BareMetalServer
+metadata:
+  name: gpu-farm-01
+  namespace: team-ops
+  labels:
+    env: prod
+    role: gpu-compute
+    respool.provider: infra-team
+spec:
+  hostname: 10.0.1.100
+  sshPort: 22
+  user: root
+  auth:
+    secretRef: gpu-ssh-key
+  # ResPool v2 扩展字段
+  pricing:
+    model: per_unit
+    unit_price: 8
+    currency: USDT
+    unit: A100-hour
+    negotiable: false
+  capacity:
+    total: 8
+    available: 8
+    unit: A100
+  availability:
+    schedule: "24/7"
+    lead_time: "0"

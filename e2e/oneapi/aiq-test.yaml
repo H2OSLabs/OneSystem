@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: AIQuota
+metadata:
+  name: e2e-test-quota
+  namespace: default
+  labels:
+    env: e2e
+spec:
+  provider: oneapi
+  channelRef: e2e-test-gpt4o
+  alertThreshold: 1.0

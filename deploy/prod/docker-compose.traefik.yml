@@ -1,0 +1,40 @@
+version: '3.8'
+
+# 适用于线上已有 Traefik 实例的环境
+# one-system 通过 labels 注册到 Traefik，由 Traefik 代理访问
+
+services:
+  one-system:
+    image: registry.synnovator.com/one-system:latest
+    container_name: one-system
+    env_file: .env
+    volumes:
+      - /var/lib/onesystem/teleport:/var/lib/onesystem/teleport:ro
+      # step-ca: CA root cert + JWK key (宿主机路径挂载)
+      - /etc/step-ca/certs/root_ca.crt:/etc/step-ca/certs/root_ca.crt:ro
+      - /etc/onesystem/stepca-jwk.pem:/etc/onesystem/stepca-jwk.pem:ro
+    networks:
+      - traefik-network
+      - default
+    extra_hosts:
+      # 容器内访问宿主机服务
+      - "host.docker.internal:host-gateway"
+      - "step-ca.h2os.cloud:host-gateway"
+    labels:
+      - "traefik.enable=true"
+      # HTTPS 路由
+      - "traefik.http.routers.one-system.rule=Host(`one-system.h2os.cloud`)"
+      - "traefik.http.routers.one-system.entrypoints=websecure"
+      - "traefik.http.routers.one-system.tls=true"
+      - "traefik.http.routers.one-system.tls.certresolver=letsencrypt"
+      # 后端服务端口
+      - "traefik.http.services.one-system.loadbalancer.server.port=8080"
+      # 健康检查
+      - "traefik.http.services.one-system.loadbalancer.healthcheck.path=/health"
+      - "traefik.http.services.one-system.loadbalancer.healthcheck.interval=30s"
+    restart: unless-stopped
+
+networks:
+  traefik-network:
+    external: true
+    name: traefik-network

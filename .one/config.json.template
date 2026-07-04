@@ -1,0 +1,72 @@
+{
+  "$schema": "https://onesystem.corp/schemas/cli-config.json",
+  "_comment": "OneSystem CLI Configuration Template - Copy to ~/.one/config.json",
+  "_readme": "See .one/README.md for detailed configuration guide",
+
+  "current_context": "default",
+
+  "contexts": {
+    "default": {
+      "_comment": "Local development environment",
+      "server": "http://localhost:8090",
+      "oneauth_url": "http://localhost:8080",
+      "access_token": "",
+      "refresh_token": "",
+      "user": "",
+      "expires_at": 0
+    },
+
+    "development": {
+      "_comment": "Shared development environment",
+      "server": "http://localhost:8090",
+      "oneauth_url": "http://localhost:8080",
+      "access_token": "",
+      "refresh_token": "",
+      "user": "",
+      "expires_at": 0
+    },
+
+    "staging": {
+      "_comment": "Staging/pre-production environment",
+      "server": "https://api-staging.onesystem.corp",
+      "oneauth_url": "https://auth-staging.onesystem.corp",
+      "access_token": "",
+      "refresh_token": "",
+      "user": "",
+      "expires_at": 0
+    },
+
+    "production": {
+      "_comment": "Production environment",
+      "server": "https://api.onesystem.corp",
+      "oneauth_url": "https://auth.onesystem.corp",
+      "access_token": "",
+      "refresh_token": "",
+      "user": "",
+      "expires_at": 0
+    }
+  },
+
+  "_field_descriptions": {
+    "server": "OneSystem API server URL",
+    "oneauth_url": "OneAuth unified proxy URL (handles OAuth2, OIDC, Native login via /api/*)",
+    "access_token": "OAuth2 access token (auto-filled after login)",
+    "refresh_token": "OAuth2 refresh token (auto-filled after login)",
+    "user": "Username (auto-filled after login)",
+    "expires_at": "Token expiration timestamp in Unix seconds (auto-filled after login)"
+  },
+
+  "_oneauth_endpoints": {
+    "oauth2_authorize": "/api/oauth2/auth",
+    "oauth2_token": "/api/oauth2/token",
+    "native_login": "/api/auth/login-native",
+    "oidc_discovery": "/.well-known/openid-configuration",
+    "kratos_proxy": "/api/kratos/*"
+  },
+
+  "_usage_examples": {
+    "oauth2_login": "one login",
+    "native_login": "one login -u admin@example.com -p password",
+    "custom_urls": "one login --oneauth-url http://custom:8080 --server http://custom:8090"
+  }
+}

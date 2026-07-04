@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Container
+metadata:
+  name: demo-container
+  labels:
+    node: nvidia-arm64-node
+    env: demo
+    app: alpine-test
+spec:
+  image: registry.h2os.cloud/alpine:latest-arm64
+  command:
+    - tail
+    - "-f"
+    - /dev/null

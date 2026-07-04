@@ -1,0 +1,30 @@
+# OneSystem API 路由
+http:
+  routers:
+    onesystem-api:
+      rule: "Host(`one-system.h2os.cloud`)"
+      entryPoints:
+        - websecure
+      service: onesystem-api
+      tls:
+        certResolver: letsencrypt
+
+    # OneAuth 反向代理 (如果 OneAuth 也在此服务器上)
+    oneauth:
+      rule: "Host(`one-auth.h2os.cloud`)"
+      entryPoints:
+        - websecure
+      service: oneauth
+      tls:
+        certResolver: letsencrypt
+
+  services:
+    onesystem-api:
+      loadBalancer:
+        servers:
+          - url: "http://127.0.0.1:8080"
+
+    oneauth:
+      loadBalancer:
+        servers:
+          - url: "http://127.0.0.1:4433"
